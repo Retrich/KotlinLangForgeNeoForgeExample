@@ -1,0 +1,13 @@
+{
+  "itemGroup.kotlinlangforgeexample": "Example Mod Tab",
+  "block.kotlinlangforgeexample.example_block": "Example Block",
+  "item.kotlinlangforgeexample.example_item": "Example Item",
+
+  "kotlinlangforgeexample.configuration.title": "KotlinLangForgeExample Configs",
+  "kotlinlangforgeexample.configuration.section.kotlinlangforgeexample.common.toml": "KotlinLangForgeExample Configs",
+  "kotlinlangforgeexample.configuration.section.kotlinlangforgeexample.common.toml.title": "KotlinLangForgeExample Configs",
+  "kotlinlangforgeexample.configuration.items": "Item List",
+  "kotlinlangforgeexample.configuration.logDirtBlock": "Log Dirt Block",
+  "kotlinlangforgeexample.configuration.magicNumberIntroduction": "Magic Number Text",
+  "kotlinlangforgeexample.configuration.magicNumber": "Magic Number"
+}
