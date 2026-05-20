@@ -1,5 +1,6 @@
 plugins {
     id 'java-library'
+    id 'org.jetbrains.kotlin.jvm' version "${kotlin_version}"
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.141'
     id 'idea'
@@ -27,7 +28,9 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        url = 'https://repo.nyon.dev/releases'
+    }
 }
 
 base {
@@ -118,6 +121,9 @@ configurations {
 }
 
 dependencies {
+    // KLF at runtime for dev (players install kotlinlangforge separately; see neoforge.mods.toml)
+    localRuntime "dev.nyon:KotlinLangForge:${klf_version}-k${kotlin_version}-${klf_loader_version}+neoforge"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
@@ -153,6 +159,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
+            klf_version            : klf_version,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
@@ -179,8 +186,16 @@ publishing {
     }
 }
 
+sourceSets.main.kotlin.srcDirs = ['src/main/kotlin']
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
+    }
 }
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.
