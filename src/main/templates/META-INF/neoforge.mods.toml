@@ -86,12 +86,6 @@ Example mod description.
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
-    modId="kotlinlangforge"
-    type="required"
-    versionRange="[${klf_version},)"
-    ordering="AFTER"
-    side="BOTH"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't

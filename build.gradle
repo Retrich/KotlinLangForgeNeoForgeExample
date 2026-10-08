@@ -205,3 +205,26 @@ idea {
         downloadJavadoc = true
     }
 }
+
+def localGradleProperties = new Properties()
+def localGradlePropertiesFile = layout.projectDirectory.file('gradle.local.properties').asFile
+if (localGradlePropertiesFile.exists()) {
+    localGradlePropertiesFile.withInputStream { localGradleProperties.load(it) }
+}
+
+def minecraftModsDirPath = localGradleProperties.getProperty('minecraft_mods_dir')?.trim()
+if (minecraftModsDirPath) {
+    def minecraftModsDir = file(minecraftModsDirPath)
+
+    tasks.register('deployToMinecraft', Copy) {
+        group = 'build'
+        description = 'Copies the mod jar to the Minecraft mods folder configured in gradle.local.properties.'
+        dependsOn(tasks.jar)
+        from(tasks.named('jar', Jar).map { it.archiveFile })
+        into(minecraftModsDir)
+    }
+
+    tasks.named('build').configure {
+        dependsOn tasks.named('deployToMinecraft')
+    }
+}

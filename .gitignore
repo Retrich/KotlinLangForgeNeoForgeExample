@@ -32,6 +32,12 @@ bin/
 ### Mac OS ###
 .DS_Store
 
+### Local Gradle ###
+gradle.local.properties
+
+### Cursor (local agent notes) ###
+.cursor/agent-rules.md
+
 ### Minecraft Modding ###
 run/
 !**/src/**/run/
